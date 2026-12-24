@@ -4,7 +4,8 @@
 	"compatibilityLevel": "JAVA_21",
 	"mixins": [
 		"HoneyBlockMixin",
-		"TntEntityMixin"
+		"TntEntityMixin",
+		"ServerCommonNetworkHandlerMixin"
 	],
 	"injectors": {
 		"defaultRequire": 1
