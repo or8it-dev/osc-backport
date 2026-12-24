@@ -1,0 +1,12 @@
+{
+	"required": true,
+	"package": "dev.or8it.osc_backport.mixin",
+	"compatibilityLevel": "JAVA_21",
+	"mixins": [
+		"HoneyBlockMixin",
+		"TntEntityMixin"
+	],
+	"injectors": {
+		"defaultRequire": 1
+	}
+}
