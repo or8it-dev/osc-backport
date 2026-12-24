@@ -21,18 +21,20 @@ public abstract class ServerCommonNetworkHandlerMixin {
             constant = @Constant(longValue = 15000L)
     )
     private long osc$extendServerKeepAlive(long original) {
-        return 180000L; // 3 minutes server-side grace period
+        return 180000L;
     }
 
     @Inject(method = "onKeepAlive", at = @At("HEAD"), cancellable = true)
     private void osc$acceptAsyncKeepAlive(KeepAliveC2SPacket packet, CallbackInfo ci) {
-        // Accept any recent KeepAlive reply sent in response to OSC-KeepAlive-Pumper
-        if (this.waitingForKeepAlive && packet.getId() != this.lastKeepAliveTime) {
-            long age = Math.abs(System.currentTimeMillis() - packet.getId());
-            if (age < 180000L) {
-                this.waitingForKeepAlive = false;
-                ci.cancel();
-            }
+        long id = packet.getId();
+        if (this.waitingForKeepAlive && id == this.lastKeepAliveTime) {
+            return; // Let vanilla handle its own scheduled KeepAlive normally
+        }
+        // Accept any async KeepAlive reply triggered by OSC-KeepAlive-Pumper (even when waitingForKeepAlive is false!)
+        long age = Math.abs(System.currentTimeMillis() - id);
+        if (age < 180000L) {
+            this.waitingForKeepAlive = false;
+            ci.cancel();
         }
     }
 }
